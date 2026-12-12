@@ -317,6 +317,7 @@ MonoBehaviour:
   run: {fileID: 6503356060860432798}
   punch: {fileID: 8531226600799857162}
   kick: {fileID: 8472296101343859}
+  block: {fileID: 5793838660089061054}
   transitionTime: 0
   autoRepeatOnHold: 1
   glowMaterial: {fileID: 2100000, guid: 88d455d06db4a2641b4211ea03d472c2, type: 2}

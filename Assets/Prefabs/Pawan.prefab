@@ -920,6 +920,7 @@ MonoBehaviour:
   run: {fileID: 7562495234262887413}
   punch: {fileID: 4739041262829736203}
   kick: {fileID: 4817681966535781454}
+  block: {fileID: 3553456882907199513}
   transitionTime: 0
   autoRepeatOnHold: 1
   glowMaterial: {fileID: 2100000, guid: 88d455d06db4a2641b4211ea03d472c2, type: 2}
