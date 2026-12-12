@@ -6,7 +6,7 @@ We developed this game in **Unity 6.3 (`6000.3.23f1`)** for two players on the s
 
 The game assigns controls at startup, so connect the devices before launching the game or entering Play mode in Unity.
 
-**The game also runs with just one keyboard.** Player 1 can still play while Player 2 remains stationary. Punches and kicks require a mouse when using the keyboard.
+**The game also runs with just one keyboard/mouse.** Player 1 can still play while Player 2 remains stationary.
 
 | Setup | Player 1 (Mahesh Babu) | Player 2 (Pawan Kalyan) |
 | --- | --- | --- |
