@@ -4,7 +4,6 @@ public class PlayerHealth : MonoBehaviour
 {
     public GameObject[] hearts;
     public int currentHearts;
-
     private PlayerControls controls;
     private PlayerTransition transition;
 

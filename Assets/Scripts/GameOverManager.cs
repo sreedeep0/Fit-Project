@@ -39,12 +39,12 @@ public class GameOverManager : MonoBehaviour
         }
 
         // If MB loses all hearts -> PK wins
-        if (mbHealth.CurrentHearts <= 0)
+        if (mbHealth.currentHearts <= 0)
         {
             PKWins();
         }
         // If PK loses all hearts -> MB wins
-        else if (pkHealth.CurrentHearts <= 0)
+        else if (pkHealth.currentHearts <= 0)
         {
             MBWins();
         }
