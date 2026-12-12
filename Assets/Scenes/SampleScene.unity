@@ -248,7 +248,7 @@ PrefabInstance:
       objectReference: {fileID: 129083566}
     - target: {fileID: 3622810113343595371, guid: 5786da8fa79f2ab448ea2468fde42626, type: 3}
       propertyPath: m_GravityScale
-      value: 3
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3742237469180805186, guid: 5786da8fa79f2ab448ea2468fde42626, type: 3}
       propertyPath: m_Layer
@@ -819,7 +819,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7550466512448352608, guid: e20c48b901418dd4d9b81773dfa85e0e, type: 3}
       propertyPath: m_GravityScale
-      value: 3
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8433713768076026366, guid: e20c48b901418dd4d9b81773dfa85e0e, type: 3}
       propertyPath: block
