@@ -17,9 +17,6 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeHit()
     {
-        if (currentHearts <= 0)
-            return;
-
         if (controls.isBlockPressed)
             return;
 
