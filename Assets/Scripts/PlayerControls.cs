@@ -69,7 +69,7 @@ public class PlayerControls : MonoBehaviour
         transform.localScale = scale;
     }
 
-    private bool IsBlocking()
+    public bool IsBlocking()
     {
         return isBlockPressed || playerTransition.IsBlocking;
     }
