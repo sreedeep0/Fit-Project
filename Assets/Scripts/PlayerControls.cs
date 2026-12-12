@@ -130,26 +130,11 @@ public class PlayerControls : MonoBehaviour
         rb.linearVelocity = new Vector2(horizontal * speed, jumpForce);
 
         isGrounded = false;
-        groundTriggerCount = 0;
     }
-
-    // Count ground objects touching the player.
-    private int groundTriggerCount = 0;
 
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Ground"))
-        {
-            groundTriggerCount++;
-
-            isGrounded = true;
-        }
-    }
-
-    void OnTriggerStay2D(Collider2D other)
-    {
-        if (other.CompareTag("Ground") &&
-            rb.linearVelocity.y <= 0.1f)
         {
             isGrounded = true;
         }
@@ -159,12 +144,7 @@ public class PlayerControls : MonoBehaviour
     {
         if (other.CompareTag("Ground"))
         {
-            groundTriggerCount = Mathf.Max(0, groundTriggerCount - 1);
-
-            if (groundTriggerCount == 0)
-            {
-                isGrounded = false;
-            }
+            isGrounded = false;
         }
     }
 }
