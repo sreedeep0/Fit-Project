@@ -15,7 +15,7 @@ The game assigns controls at startup, so connect the devices before launching th
 
 ## Running the game
 
-**Windows build** - Download [Game.zip](https://drive.google.com/file/d/1HwOH1x5Ahs24LS-2CtdC1BmifQnWOJcs/view?usp=sharing) from our [Google Drive folder](https://drive.google.com/drive/folders/15r98aC081gFpmRIgfOx-gE8lkKF491ed?usp=sharing), extract the archive and run the game executable from the extracted folder.
+**Windows build** - Download [Game.zip](https://drive.google.com/file/d/1HwOH1x5Ahs24LS-2CtdC1BmifQnWOJcs/view?usp=sharing) extract the archive and run the game executable from the extracted folder.
 
 **Unity project** - Clone the [repository](https://github.com/sreedeep0/Fit-Project) and open it in Unity Hub using editor version `6000.3.23f1`. Once the packages load, open `Assets/Scenes/SampleScene.unity` and press **Play**.
 
