@@ -19,7 +19,7 @@ public class PlayerHealth : MonoBehaviour
         if (currentHearts <= 0)
             return;
 
-        if (controls.IsBlocking())
+        if (controls.isBlockPressed)
             return;
 
         transition.PlayHitGlow();

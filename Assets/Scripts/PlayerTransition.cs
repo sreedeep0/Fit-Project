@@ -9,46 +9,32 @@ public class PlayerTransition : MonoBehaviour
     public GameObject kick;
     public GameObject block;
 
-    [Header("Attack Settings")]
-    public bool autoRepeatOnHold = false;
-
     [Header("Hit Glow Settings")]
     public Material glowMaterial;
     public Color hitGlowColor = Color.white;
     public float hitGlowIntensity = 2f;
     public float hitGlowDuration = 0.15f;
 
-    private PlayerControls playerMovement;
+    private PlayerControls playerControls;
     private SpriteGlowFade hitGlow;
-    private bool isRunning;
     private bool isAttacking;
     private bool currentAttackIsPunch;
     private float attackElapsed;
-    private bool punchHeld;
-    private bool kickHeld;
     private bool blockHeld;
-
-    public bool IsAttacking => isAttacking;
-    public bool IsBlocking => blockHeld;
-
-    void Awake()
-    {
-        playerMovement = GetComponent<PlayerControls>();
-        EnsureHitGlow();
-    }
 
     void Start()
     {
+        playerControls = GetComponent<PlayerControls>();
         ShowPose(idle);
+        EnsureHitGlow();
     }
 
     void Update()
     {
         if (isAttacking)
         {
-            attackElapsed += Time.deltaTime;
-            if ((currentAttackIsPunch && attackElapsed >= playerMovement.punchTime) ||
-                (!currentAttackIsPunch && attackElapsed >= playerMovement.kickTime))
+            attackElapsed = attackElapsed + Time.deltaTime;
+            if ((currentAttackIsPunch && attackElapsed >= playerControls.punchTime) || (!currentAttackIsPunch && attackElapsed >= playerControls.kickTime))
             {
                 FinishAttack();
             }
@@ -60,29 +46,15 @@ public class PlayerTransition : MonoBehaviour
             return;
         }
 
-        bool shouldRun = IsMoving();
-        if (shouldRun != isRunning)
+        if (Mathf.Abs(playerControls.horizontal) > 0.01f) //checks if the player is moving
         {
-            if (shouldRun)
-            {
-                ShowPose(run, true);
-            }
-            else
-            {
-                ShowPose(idle, false);
-            }
+            ShowPose(run);
         }
-    }
+        else
+        {
+            ShowPose(idle);
+        }
 
-    void OnDisable()
-    {
-        isAttacking = false;
-        punchHeld = false;
-        kickHeld = false;
-        blockHeld = false;
-
-        playerMovement.isBlockPressed = false;
-        block.SetActive(false);
     }
 
     public void OnBlockPressed()
@@ -105,7 +77,7 @@ public class PlayerTransition : MonoBehaviour
         }
 
         blockHeld = false;
-        ShowNeutralPose();
+        ShowPose(idle);
     }
 
     public void OnPunchPressed()
@@ -114,16 +86,8 @@ public class PlayerTransition : MonoBehaviour
         {
             return;
         }
-
-        punchHeld = true;
         TriggerPunch();
     }
-
-    public void OnPunchReleased() 
-    { 
-        punchHeld = false; 
-    }
-
     public void TriggerPunch()
     {
         if (!blockHeld && !isAttacking)
@@ -131,7 +95,6 @@ public class PlayerTransition : MonoBehaviour
             StartAttack(true);
         }
     }
-
     public void OnKickPressed()
     {
         if (blockHeld || isAttacking)
@@ -139,12 +102,8 @@ public class PlayerTransition : MonoBehaviour
             return;
         }
 
-        kickHeld = true;
         TriggerKick();
     }
-
-    public void OnKickReleased() { kickHeld = false; }
-
     public void TriggerKick()
     {
         if (!blockHeld && !isAttacking)
@@ -172,58 +131,17 @@ public class PlayerTransition : MonoBehaviour
     void FinishAttack()
     {
         isAttacking = false;
-        ShowNeutralPose();
-
-        if (!autoRepeatOnHold)
-        {
-            return;
-        }
-
-        // Repeat the current attack first, or use the other held button.
-        if (currentAttackIsPunch && punchHeld)
-        {
-            StartAttack(true);
-        }
-        else if (!currentAttackIsPunch && kickHeld)
-        {
-            StartAttack(false);
-        }
-        else if (punchHeld)
-        {
-            StartAttack(true);
-        }
-        else if (kickHeld)
-        {
-            StartAttack(false);
-        }
-    }
-
-    bool IsMoving()
-    {
-        return Mathf.Abs(playerMovement.horizontal) > 0.01f;
-    }
-
-    void ShowNeutralPose()
-    {
-        if (IsMoving())
-        {
-            ShowPose(run, true);
-        }
-        else
-        {
-            ShowPose(idle, false);
-        }
+        ShowPose(idle);
     }
 
     // Only the selected pose is visible. Blocking adds the shield separately.
-    void ShowPose(GameObject pose, bool running = false)
+    void ShowPose(GameObject pose)
     {
         idle.SetActive(pose == idle);
         run.SetActive(pose == run);
         punch.SetActive(pose == punch);
         kick.SetActive(pose == kick);
         block.SetActive(false);
-        isRunning = running;
     }
 
     public void PlayHitGlow()

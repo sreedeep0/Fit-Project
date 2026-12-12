@@ -69,15 +69,10 @@ public class PlayerControls : MonoBehaviour
         transform.localScale = scale;
     }
 
-    public bool IsBlocking()
-    {
-        return isBlockPressed || playerTransition.IsBlocking;
-    }
-
     public void Movement()
     {
         // When block is on, the player cannot move
-        if (IsBlocking())
+        if (isBlockPressed)
         {
             rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
             return;
@@ -88,20 +83,14 @@ public class PlayerControls : MonoBehaviour
 
     public void Punch(InputAction.CallbackContext context)
     {
-        if (context.started && !IsBlocking())
+        if (context.started && !isBlockPressed)
             playerTransition.OnPunchPressed();
-
-        if (context.canceled)
-            playerTransition.OnPunchReleased();
     }
 
     public void Kick(InputAction.CallbackContext context)
     {
-        if (context.started && !IsBlocking())
+        if (context.started && !isBlockPressed)
             playerTransition.OnKickPressed();
-
-        if (context.canceled)
-            playerTransition.OnKickReleased();
     }
 
     public void Block(InputAction.CallbackContext context)
@@ -121,7 +110,7 @@ public class PlayerControls : MonoBehaviour
     // Remember the jump input so it can be used in FixedUpdate.
     public void Jump(InputAction.CallbackContext context)
     {
-        if (context.started && isGrounded && !IsBlocking())
+        if (context.started && isGrounded && !isBlockPressed)
             jumpPressed = true;
     }
 

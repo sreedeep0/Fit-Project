@@ -25,34 +25,13 @@ public class TwoPlayerSetup : MonoBehaviour
         {
             device2 = Keyboard.current;
         }
-
-        // Unpair existing devices from both players first to avoid any device collisions
-        if (mahesh != null && mahesh.user.valid)
-        {
-            mahesh.user.UnpairDevices();
-        }
-        if (pawan != null && pawan.user.valid)
-        {
-            pawan.user.UnpairDevices();
-        }
-
-        // Connect each player to their chosen device.
-        if (mahesh != null && device1 != null)
-        {
-            AssignDevice(mahesh, device1);
-        }
-
-        if (pawan != null && device2 != null)
-        {
-            AssignDevice(pawan, device2);
-        }
     }
 
     private void AssignDevice(PlayerInput player, InputDevice device)
     {
         // Choose the control scheme for this device and turn on input.
         if (device is Keyboard && Mouse.current != null)
-        {
+        {   
             player.SwitchCurrentControlScheme("KeyboardMouse", device, Mouse.current);
         }
         else
