@@ -319,7 +319,7 @@ MonoBehaviour:
   kick: {fileID: 8472296101343859}
   block: {fileID: 5793838660089061054}
   transitionTime: 0
-  autoRepeatOnHold: 1
+  autoRepeatOnHold: 0
   glowMaterial: {fileID: 2100000, guid: 88d455d06db4a2641b4211ea03d472c2, type: 2}
   hitGlowColor: {r: 1, g: 1, b: 1, a: 1}
   hitGlowIntensity: 1

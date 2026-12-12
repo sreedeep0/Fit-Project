@@ -922,7 +922,7 @@ MonoBehaviour:
   kick: {fileID: 4817681966535781454}
   block: {fileID: 3553456882907199513}
   transitionTime: 0
-  autoRepeatOnHold: 1
+  autoRepeatOnHold: 0
   glowMaterial: {fileID: 2100000, guid: 88d455d06db4a2641b4211ea03d472c2, type: 2}
   hitGlowColor: {r: 1, g: 1, b: 1, a: 1}
   hitGlowIntensity: 1

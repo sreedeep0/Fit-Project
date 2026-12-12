@@ -81,8 +81,6 @@ public class PlayerTransition : MonoBehaviour
         kickHeld = false;
         blockHeld = false;
 
-        playerMovement.isPunchPressed = false;
-        playerMovement.isKickPressed = false;
         playerMovement.isBlockPressed = false;
         block.SetActive(false);
     }
@@ -163,26 +161,16 @@ public class PlayerTransition : MonoBehaviour
         attackElapsed = 0f;
         if (isPunch)
         {
-            playerMovement.isPunchPressed = true;
             ShowPose(punch);
         }
         else
         {
-            playerMovement.isKickPressed = true;
             ShowPose(kick);
         }
     }
 
     void FinishAttack()
     {
-        if (currentAttackIsPunch)
-        {
-            playerMovement.isPunchPressed = false;
-        }
-        else
-        {
-            playerMovement.isKickPressed = false;
-        }
         isAttacking = false;
         ShowNeutralPose();
 

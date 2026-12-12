@@ -12,11 +12,9 @@ public class PlayerControls : MonoBehaviour
     public float jumpForce = 10f;
 
     [Header("Punch")]
-    public bool isPunchPressed = false;
     public float punchTime = 0.2f;
 
     [Header("Kick")]
-    public bool isKickPressed = false;
     public float kickTime = 0.2f;
 
     [Header("Block")]
@@ -51,49 +49,35 @@ public class PlayerControls : MonoBehaviour
         }
     }
 
-    // =========================================================
-    // MOVEMENT INPUT
-    // =========================================================
-
     // Read left and right input and face the direction of movement.
     public void Move(InputAction.CallbackContext context)
     {
         horizontal = context.ReadValue<Vector2>().x;
 
-        if (horizontal > 0)
-        {
-            float scaleX;
-            if (defaultFacingLeft)
-            {
-                scaleX = -Mathf.Abs(transform.localScale.x);
-            }
-            else
-            {
-                scaleX = Mathf.Abs(transform.localScale.x);
-            }
+        if (horizontal == 0)
+            return;
 
-            transform.localScale = new Vector3(scaleX, transform.localScale.y, transform.localScale.z);
-        }
-        else if (horizontal < 0)
-        {
-            float scaleX;
-            if (defaultFacingLeft)
-            {
-                scaleX = Mathf.Abs(transform.localScale.x);
-            }
-            else
-            {
-                scaleX = -Mathf.Abs(transform.localScale.x);
-            }
+        Vector3 scale = transform.localScale;
+        scale.x = Mathf.Abs(scale.x);
 
-            transform.localScale = new Vector3(scaleX, transform.localScale.y, transform.localScale.z);
-        }
+        if (horizontal < 0)
+            scale.x = -scale.x;
+
+        if (defaultFacingLeft)
+            scale.x = -scale.x;
+
+        transform.localScale = scale;
+    }
+
+    private bool IsBlocking()
+    {
+        return isBlockPressed || playerTransition.IsBlocking;
     }
 
     public void Movement()
     {
         // When block is on, the player cannot move
-        if (isBlockPressed || playerTransition.IsBlocking)
+        if (IsBlocking())
         {
             rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
             return;
@@ -102,71 +86,23 @@ public class PlayerControls : MonoBehaviour
         rb.linearVelocity = new Vector2(horizontal * speed, rb.linearVelocity.y);
     }
 
-    // =========================================================
-    // PUNCH
-    // =========================================================
-
-    public void Punch()
-    {
-        if (isBlockPressed || playerTransition.IsBlocking)
-        {
-            return;
-        }
-
-        playerTransition.TriggerPunch();
-    }
-
     public void Punch(InputAction.CallbackContext context)
     {
-        if (context.started)
-        {
-            if (isBlockPressed || playerTransition.IsBlocking)
-            {
-                return;
-            }
-
+        if (context.started && !IsBlocking())
             playerTransition.OnPunchPressed();
-        }
-        else if (context.canceled)
-        {
+
+        if (context.canceled)
             playerTransition.OnPunchReleased();
-        }
-    }
-
-    // =========================================================
-    // KICK
-    // =========================================================
-
-    public void Kick()
-    {
-        if (isBlockPressed || playerTransition.IsBlocking)
-        {
-            return;
-        }
-
-        playerTransition.TriggerKick();
     }
 
     public void Kick(InputAction.CallbackContext context)
     {
-        if (context.started)
-        {
-            if (isBlockPressed || playerTransition.IsBlocking)
-            {
-                return;
-            }
-
+        if (context.started && !IsBlocking())
             playerTransition.OnKickPressed();
-        }
-        else if (context.canceled)
-        {
-            playerTransition.OnKickReleased();
-        }
-    }
 
-    // =========================================================
-    // BLOCK
-    // =========================================================
+        if (context.canceled)
+            playerTransition.OnKickReleased();
+    }
 
     public void Block(InputAction.CallbackContext context)
     {
@@ -182,30 +118,12 @@ public class PlayerControls : MonoBehaviour
         }
     }
 
-    // =========================================================
-    // JUMP INPUT
-    // =========================================================
-
     // Remember the jump input so it can be used in FixedUpdate.
     public void Jump(InputAction.CallbackContext context)
     {
-        if (isBlockPressed || playerTransition.IsBlocking)
-        {
-            return;
-        }
-
-        if (context.started)
-        {
-            if (isGrounded)
-            {
-                jumpPressed = true;
-            }
-        }
+        if (context.started && isGrounded && !IsBlocking())
+            jumpPressed = true;
     }
-
-    // =========================================================
-    // JUMP
-    // =========================================================
 
     public void Jump()
     {
@@ -214,10 +132,6 @@ public class PlayerControls : MonoBehaviour
         isGrounded = false;
         groundTriggerCount = 0;
     }
-
-    // =========================================================
-    // GROUND CHECK
-    // =========================================================
 
     // Count ground objects touching the player.
     private int groundTriggerCount = 0;
