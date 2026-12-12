@@ -3,8 +3,7 @@ using UnityEngine;
 public class PlayerHealth : MonoBehaviour
 {
     public GameObject[] hearts;
-    [SerializeField] private int currentHearts;
-    public int CurrentHearts => currentHearts;
+    public int currentHearts;
 
     private PlayerControls controls;
     private PlayerTransition transition;
