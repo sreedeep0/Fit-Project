@@ -23,7 +23,7 @@ public class PlayerTransition : MonoBehaviour
     private bool isRunning;
     private bool isAttacking;
     private bool currentAttackIsPunch;
-    private float attackTimeLeft;
+    private float attackElapsed;
     private bool punchHeld;
     private bool kickHeld;
     private bool blockHeld;
@@ -46,9 +46,9 @@ public class PlayerTransition : MonoBehaviour
     {
         if (isAttacking)
         {
-            // Count down until the current punch or kick is finished.
-            attackTimeLeft -= Time.deltaTime;
-            if (attackTimeLeft <= 0f)
+            attackElapsed += Time.deltaTime;
+            if ((currentAttackIsPunch && attackElapsed >= playerMovement.punchTime) ||
+                (!currentAttackIsPunch && attackElapsed >= playerMovement.kickTime))
             {
                 FinishAttack();
             }
@@ -77,7 +77,6 @@ public class PlayerTransition : MonoBehaviour
     void OnDisable()
     {
         isAttacking = false;
-        attackTimeLeft = 0f;
         punchHeld = false;
         kickHeld = false;
         blockHeld = false;
@@ -156,36 +155,22 @@ public class PlayerTransition : MonoBehaviour
         }
     }
 
-    // Start the pose immediately and set how long it should stay visible.
+    // Start timing the new attack.
     void StartAttack(bool isPunch)
     {
         isAttacking = true;
         currentAttackIsPunch = isPunch;
-        float configuredTime;
-        GameObject attackPose;
+        attackElapsed = 0f;
         if (isPunch)
         {
             playerMovement.isPunchPressed = true;
-            configuredTime = playerMovement.punchTime;
-            attackPose = punch;
+            ShowPose(punch);
         }
         else
         {
             playerMovement.isKickPressed = true;
-            configuredTime = playerMovement.kickTime;
-            attackPose = kick;
+            ShowPose(kick);
         }
-
-        if (configuredTime > 0f)
-        {
-            attackTimeLeft = configuredTime;
-        }
-        else
-        {
-            attackTimeLeft = 0.25f;
-        }
-
-        ShowPose(attackPose);
     }
 
     void FinishAttack()
