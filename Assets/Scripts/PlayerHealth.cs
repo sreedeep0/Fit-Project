@@ -4,13 +4,14 @@ public class PlayerHealth : MonoBehaviour
 {
     public GameObject[] hearts;
     public int currentHearts;
+
     private PlayerControls controls;
-    private PlayerTransition transition;
+    private SpriteGlowFade hitGlow;
 
     private void Start()
     {
         controls = GetComponent<PlayerControls>();
-        transition = GetComponent<PlayerTransition>();
+        hitGlow = GetComponent<SpriteGlowFade>();
         currentHearts = hearts.Length;
     }
 
@@ -22,9 +23,8 @@ public class PlayerHealth : MonoBehaviour
         if (controls.isBlockPressed)
             return;
 
-        transition.PlayHitGlow();
+        hitGlow.PlayHitGlow();
 
-        // With 5 hearts, the last heart is at index 4.
         currentHearts--;
         hearts[currentHearts].SetActive(false);
     }

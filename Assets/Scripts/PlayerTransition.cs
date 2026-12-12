@@ -9,12 +9,6 @@ public class PlayerTransition : MonoBehaviour
     public GameObject kick;
     public GameObject block;
 
-    [Header("Hit Glow Settings")]
-    public Material glowMaterial;
-    public Color hitGlowColor = Color.white;
-    public float hitGlowIntensity = 2f;
-    public float hitGlowDuration = 0.15f;
-
     private PlayerControls playerControls;
     private SpriteGlowFade hitGlow;
     private bool isAttacking;
@@ -26,7 +20,6 @@ public class PlayerTransition : MonoBehaviour
     {
         playerControls = GetComponent<PlayerControls>();
         ShowPose(idle);
-        EnsureHitGlow();
     }
 
     void Update()
@@ -142,28 +135,5 @@ public class PlayerTransition : MonoBehaviour
         punch.SetActive(pose == punch);
         kick.SetActive(pose == kick);
         block.SetActive(false);
-    }
-
-    public void PlayHitGlow()
-    {
-        hitGlow.Play();
-    }
-
-    void EnsureHitGlow()
-    {
-        hitGlow = GetComponent<SpriteGlowFade>();
-        if (hitGlow == null)
-        {
-            hitGlow = gameObject.AddComponent<SpriteGlowFade>();
-        }
-
-        if (hitGlow.glowMaterial == null)
-        {
-            hitGlow.glowMaterial = glowMaterial;
-        }
-        hitGlow.glowColor = hitGlowColor;
-        hitGlow.glowIntensity = hitGlowIntensity;
-        hitGlow.fadeDuration = hitGlowDuration;
-        hitGlow.enabled = true;
     }
 }

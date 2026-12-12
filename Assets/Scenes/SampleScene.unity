@@ -119,6 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &120677160 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4402810737535177796, guid: e20c48b901418dd4d9b81773dfa85e0e, type: 3}
+  m_PrefabInstance: {fileID: 510799278}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &129083566
 GameObject:
   m_ObjectHideFlags: 0
@@ -361,7 +366,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 422230518000408745, guid: 5786da8fa79f2ab448ea2468fde42626, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2001086559}
   m_SourcePrefab: {fileID: 100100000, guid: 5786da8fa79f2ab448ea2468fde42626, type: 3}
 --- !u!1 &303112679
 GameObject:
@@ -799,7 +807,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4402810737535177796, guid: e20c48b901418dd4d9b81773dfa85e0e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1210123317}
   m_SourcePrefab: {fileID: 100100000, guid: e20c48b901418dd4d9b81773dfa85e0e, type: 3}
 --- !u!1 &512328152
 GameObject:
@@ -946,7 +957,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9157195149588690571, guid: e20c48b901418dd4d9b81773dfa85e0e, type: 3}
   m_PrefabInstance: {fileID: 510799278}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 120677160}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7f9c4ca6ed359324fa5a86589f0de193, type: 3}
@@ -1956,7 +1967,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2931450686808576788, guid: e20c48b901418dd4d9b81773dfa85e0e, type: 3}
   m_PrefabInstance: {fileID: 510799278}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 120677160}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4eb7953c5bfba5d4bb5cd0ecef30422a, type: 3}
@@ -2416,12 +2427,32 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 874257120159818738, guid: e20c48b901418dd4d9b81773dfa85e0e, type: 3}
   m_PrefabInstance: {fileID: 510799278}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 120677160}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+--- !u!114 &1210123317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 120677160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d9a1f52c48cba24282185922dfd6e3e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteGlowFade
+  glowMaterial: {fileID: 2100000, guid: 88d455d06db4a2641b4211ea03d472c2, type: 2}
+  glowColor: {r: 1, g: 1, b: 1, a: 1}
+  glowIntensity: 2
+  outlineOffset: 0.05
+  outlineDirections: 4
+  fadeDuration: 0.15
+  bloomVolume: {fileID: 514010972}
+  bloomIntensity: 3
 --- !u!1 &1433980351
 GameObject:
   m_ObjectHideFlags: 0
@@ -2863,7 +2894,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8477190028738563179, guid: 5786da8fa79f2ab448ea2468fde42626, type: 3}
   m_PrefabInstance: {fileID: 188309419}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 2001086553}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7f9c4ca6ed359324fa5a86589f0de193, type: 3}
@@ -2874,7 +2905,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1072083974124492262, guid: 5786da8fa79f2ab448ea2468fde42626, type: 3}
   m_PrefabInstance: {fileID: 188309419}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 2001086553}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4eb7953c5bfba5d4bb5cd0ecef30422a, type: 3}
@@ -2934,12 +2965,37 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6223554291514990163, guid: 5786da8fa79f2ab448ea2468fde42626, type: 3}
   m_PrefabInstance: {fileID: 188309419}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 2001086553}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+--- !u!1 &2001086553 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 422230518000408745, guid: 5786da8fa79f2ab448ea2468fde42626, type: 3}
+  m_PrefabInstance: {fileID: 188309419}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2001086559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2001086553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d9a1f52c48cba24282185922dfd6e3e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteGlowFade
+  glowMaterial: {fileID: 2100000, guid: 88d455d06db4a2641b4211ea03d472c2, type: 2}
+  glowColor: {r: 1, g: 1, b: 1, a: 1}
+  glowIntensity: 2
+  outlineOffset: 0.05
+  outlineDirections: 4
+  fadeDuration: 0.15
+  bloomVolume: {fileID: 514010972}
+  bloomIntensity: 3
 --- !u!1 &2005798274
 GameObject:
   m_ObjectHideFlags: 0
