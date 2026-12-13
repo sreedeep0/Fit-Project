@@ -8,7 +8,7 @@ public class PlayerHealth : MonoBehaviour
     private PlayerControls controls;
     private SpriteGlowFade hitGlow;
 
-    private void Start()
+    private void Start()     //start function
     {
         controls = GetComponent<PlayerControls>();
         hitGlow = GetComponent<SpriteGlowFade>();
