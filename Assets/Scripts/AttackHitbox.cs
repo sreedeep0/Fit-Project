@@ -3,8 +3,12 @@ using UnityEngine;
 
 public class AttackHitbox : MonoBehaviour
 {
+
+    //Prevents repeated hits
     private bool alreadyHit = false;
+
     [SerializeField] private AudioClip[] damageSoundClips;
+
     private void OnEnable()
     {
         alreadyHit = false;
@@ -20,6 +24,7 @@ public class AttackHitbox : MonoBehaviour
         // Find the player who owns the collider that was hit
         PlayerHealth target = other.GetComponentInParent<PlayerHealth>();
 
+        //prevent multiple hits
         if (target == null)
         {
             return;
@@ -50,4 +55,3 @@ public class AttackHitbox : MonoBehaviour
         alreadyHit = true;
     }
 }
-// Anand
